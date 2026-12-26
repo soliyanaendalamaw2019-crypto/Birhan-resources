@@ -1,0 +1,6 @@
+{
+  "name": "Birhan Resources",
+  "description": "Your Gateway to Ethiopian Educational Resources — Grade 9–12 guides, university entrance exam preparation, official textbooks, and trusted Ethiopian educational Telegram channels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
