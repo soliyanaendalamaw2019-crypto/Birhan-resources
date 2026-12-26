@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AboutPage } from './components/AboutPage';
 import { CategoryDirectorySection } from './components/CategoryDirectorySection';
 import { ContactPage } from './components/ContactPage';
@@ -11,13 +11,38 @@ import { FeaturedSection } from './components/FeaturedSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { HomeTextbooksSpotlight } from './components/HomeTextbooksSpotlight';
 import { PrivacyPage } from './components/PrivacyPage';
 import { ResourceDirectory } from './components/ResourceDirectory';
 import { TelegramSection } from './components/TelegramSection';
+import { TextbookLibrarySection } from './components/TextbookLibrarySection';
+import { INITIAL_TEXTBOOKS } from './data/textbooks';
 import { TRANSLATIONS } from './data/translations';
-import { GradeFilter, Language, PageRoute, SubjectFilter } from './types';
+import {
+  GradeFilter,
+  Language,
+  PageRoute,
+  SubjectFilter,
+  TextbookEntry,
+  TextbookGradeBand,
+} from './types';
+import {
+  deleteStoredBlob,
+  loadCustomTextbooks,
+  loadDeletedSeedIds,
+  saveCustomTextbooks,
+  saveDeletedSeedIds,
+} from './utils/textbookStorage';
 
-const VALID_ROUTES: PageRoute[] = ['home', 'resources', 'directory', 'about', 'contact', 'privacy'];
+const VALID_ROUTES: PageRoute[] = [
+  'home',
+  'textbooks',
+  'resources',
+  'directory',
+  'about',
+  'contact',
+  'privacy',
+];
 
 function readRouteFromHash(): PageRoute {
   const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
@@ -45,6 +70,19 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [gradeFilter, setGradeFilter] = useState<GradeFilter>('all');
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('all');
+
+  // Ethiopian Textbooks Library State (persisted locally — zero Firebase)
+  const [customTextbooks, setCustomTextbooks] = useState<TextbookEntry[]>(loadCustomTextbooks);
+  const [deletedSeedIds, setDeletedSeedIds] = useState<string[]>(loadDeletedSeedIds);
+  const [textbookInitialBand, setTextbookInitialBand] = useState<TextbookGradeBand>('all');
+
+  const textbooks = useMemo(() => {
+    const customIds = new Set(customTextbooks.map((b) => b.id));
+    const activeSeeded = INITIAL_TEXTBOOKS.filter(
+      (seed) => !deletedSeedIds.includes(seed.id) && !customIds.has(seed.id),
+    );
+    return [...customTextbooks, ...activeSeeded];
+  }, [customTextbooks, deletedSeedIds]);
 
   const t = TRANSLATIONS[language];
 
@@ -107,6 +145,56 @@ export default function App() {
     }
   };
 
+  const handleExploreAllTextbooks = (band: TextbookGradeBand = 'all') => {
+    setTextbookInitialBand(band);
+    navigateTo('textbooks');
+  };
+
+  const handleSaveTextbook = (entry: TextbookEntry, isEdit: boolean) => {
+    setCustomTextbooks((prev) => {
+      const next = isEdit
+        ? [entry, ...prev.filter((b) => b.id !== entry.id)]
+        : [entry, ...prev];
+      saveCustomTextbooks(next);
+      return next;
+    });
+  };
+
+  const handleDeleteTextbook = (entry: TextbookEntry) => {
+    if (entry.pdfStorageKey) {
+      void deleteStoredBlob(entry.pdfStorageKey);
+    }
+    if (entry.coverStorageKey) {
+      void deleteStoredBlob(entry.coverStorageKey);
+    }
+
+    const existsInSeed = INITIAL_TEXTBOOKS.some((s) => s.id === entry.id);
+    if (existsInSeed) {
+      setDeletedSeedIds((prev) => {
+        const next = prev.includes(entry.id) ? prev : [...prev, entry.id];
+        saveDeletedSeedIds(next);
+        return next;
+      });
+    }
+
+    setCustomTextbooks((prev) => {
+      const next = prev.filter((b) => b.id !== entry.id);
+      saveCustomTextbooks(next);
+      return next;
+    });
+  };
+
+  const handleRestoreDefaultTextbooks = () => {
+    customTextbooks.forEach((entry) => {
+      if (entry.pdfStorageKey) void deleteStoredBlob(entry.pdfStorageKey);
+      if (entry.coverStorageKey) void deleteStoredBlob(entry.coverStorageKey);
+    });
+    setCustomTextbooks([]);
+    setDeletedSeedIds([]);
+    saveCustomTextbooks([]);
+    saveDeletedSeedIds([]);
+  };
+
   const handleResetFilters = () => {
     setSearchQuery('');
     setGradeFilter('all');
@@ -129,6 +217,11 @@ export default function App() {
               onBrowseCategories={handleBrowseCategories}
               t={t}
             />
+            <HomeTextbooksSpotlight
+              language={language}
+              textbooks={textbooks}
+              onExploreAll={handleExploreAllTextbooks}
+            />
             <FeaturedSection t={t} onJumpToDirectoryFilter={handleJumpToDirectoryFilter} />
             <CategoryDirectorySection
               language={language}
@@ -147,6 +240,20 @@ export default function App() {
               onSubjectChange={setSubjectFilter}
               onResetFilters={handleResetFilters}
               t={t}
+            />
+            <TelegramSection t={t} />
+          </>
+        )}
+
+        {currentPage === 'textbooks' && (
+          <>
+            <TextbookLibrarySection
+              language={language}
+              textbooks={textbooks}
+              initialBand={textbookInitialBand}
+              onSaveBook={handleSaveTextbook}
+              onDeleteBook={handleDeleteTextbook}
+              onRestoreDefaults={handleRestoreDefaultTextbooks}
             />
             <TelegramSection t={t} />
           </>

@@ -16,6 +16,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
 
   const navItems: { route: PageRoute; label: string }[] = [
     { route: 'home', label: t.nav.home },
+    { route: 'textbooks', label: t.nav.textbooks },
     { route: 'resources', label: t.nav.resources },
     { route: 'directory', label: t.nav.directory },
     { route: 'about', label: t.nav.about },

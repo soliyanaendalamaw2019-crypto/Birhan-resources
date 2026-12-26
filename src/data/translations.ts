@@ -3,6 +3,7 @@ import { Language } from '../types';
 export interface Translations {
   nav: {
     home: string;
+    textbooks: string;
     resources: string;
     directory: string;
     about: string;
@@ -193,6 +194,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
     nav: {
       home: 'Home',
+      textbooks: 'Textbooks',
       resources: 'Categories',
       directory: 'Directory',
       about: 'About',
@@ -451,6 +453,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   am: {
     nav: {
       home: 'መነሻ',
+      textbooks: 'መጽሐፍት',
       resources: 'ምድቦች',
       directory: 'ማውጫ',
       about: 'ስለ እኛ',

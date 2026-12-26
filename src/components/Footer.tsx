@@ -138,6 +138,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('textbooks')}
+                  className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
+                >
+                  {t.nav.textbooks} (KG–12)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onJumpToDirectoryFilter('all', 'textbooks')}
                   className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
                 >
