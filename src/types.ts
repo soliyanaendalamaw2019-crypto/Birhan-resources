@@ -2,12 +2,14 @@ export type Language = 'en' | 'am';
 
 export type PageRoute =
   | 'home'
+  | 'hub'
   | 'textbooks'
   | 'resources'
   | 'directory'
   | 'about'
   | 'contact'
-  | 'privacy';
+  | 'privacy'
+  | 'manage';
 
 export type GradeFilter =
   | 'all'
@@ -153,6 +155,57 @@ export interface TextbookEntry {
   coverStorageKey?: string;
   coverTheme: TextbookCoverTheme;
   dateAdded: string;
+  featured?: boolean;
+  isCustom?: boolean;
+}
+
+/* ---- Comprehensive Educational Link Directory Types ---- */
+
+export type EduSectionKey = 'ethiopian' | 'international' | 'ai';
+
+export type EduLevelFilter =
+  | 'KG1–KG3'
+  | 'Grade 1–4'
+  | 'Grade 5–8'
+  | 'Grade 9–12'
+  | 'University'
+  | 'Teachers';
+
+export type EduResourceTypeFilter =
+  | 'Textbooks'
+  | 'PDF resources'
+  | 'Websites'
+  | 'YouTube'
+  | 'Telegram'
+  | 'Online courses'
+  | 'AI tools'
+  | 'Examination preparation'
+  | 'Educational games';
+
+export type EduPricingStatus = 'Free' | 'Freemium' | 'Paid';
+
+export type EduVerificationStatus = 'verified' | 'unverified' | 'flagged';
+
+export type EduBestFor = 'Students' | 'Teachers' | 'Both';
+
+export interface EduResourceItem {
+  id: string;
+  name: string;
+  url: string;
+  section: EduSectionKey;
+  subcategory: string;
+  description: string;
+  educationLevels: EduLevelFilter[];
+  subjects: string[];
+  resourceTypes: EduResourceTypeFilter[];
+  origin: 'Ethiopia' | 'International';
+  pricing: EduPricingStatus;
+  pricingNote?: string;
+  requiresRegistration?: boolean;
+  offlineFriendly?: boolean;
+  bestFor?: EduBestFor;
+  aiPurpose?: string;
+  verificationStatus: EduVerificationStatus;
   featured?: boolean;
   isCustom?: boolean;
 }

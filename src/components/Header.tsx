@@ -16,6 +16,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
 
   const navItems: { route: PageRoute; label: string }[] = [
     { route: 'home', label: t.nav.home },
+    { route: 'hub', label: t.nav.explore },
     { route: 'textbooks', label: t.nav.textbooks },
     { route: 'resources', label: t.nav.resources },
     { route: 'directory', label: t.nav.directory },
@@ -41,8 +42,8 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
           <span>ብርሀን Resources</span>
         </button>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+        {/* Zone 2: Concise single-line navigation links */}
+        <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive = currentPage === item.route;
             return (
@@ -63,7 +64,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
         </nav>
 
         {/* Zone 3: Primary action */}
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href={BIRHAN_TELEGRAM_URL}
             target="_blank"
@@ -81,7 +82,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-navy-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
+          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-navy-900 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -89,7 +90,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white">
+        <div className="lg:hidden border-t border-slate-200 bg-white">
           <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
             {navItems.map((item) => {
               const isActive = currentPage === item.route;

@@ -86,6 +86,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('hub')}
+                  className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
+                >
+                  Explore Resources
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('resources')}
                   className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
                 >
@@ -218,9 +227,20 @@ export function Footer({
         </div>
 
         <div className="mt-12 pt-8 border-t border-navy-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs sm:text-sm text-slate-400">
-          <p>{t.footer.copyright}</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>{t.footer.copyright}</p>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('manage')}
+              className="text-slate-500 hover:text-gold-300 transition-colors cursor-pointer text-xs"
+            >
+              Directory Manager
+            </button>
+          </div>
           <p>
-            {t.footer.brand} <span aria-hidden="true">·</span> {t.footer.tagline}
+            Developed by <span className="text-slate-200 font-medium">Endalamaw Yemataw</span>{' '}
+            <span aria-hidden="true">·</span> 2026
           </p>
         </div>
       </div>

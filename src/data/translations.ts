@@ -3,6 +3,7 @@ import { Language } from '../types';
 export interface Translations {
   nav: {
     home: string;
+    explore: string;
     textbooks: string;
     resources: string;
     directory: string;
@@ -194,6 +195,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
     nav: {
       home: 'Home',
+      explore: 'Explore',
       textbooks: 'Textbooks',
       resources: 'Categories',
       directory: 'Directory',
@@ -204,26 +206,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       closeMenu: 'Close navigation menu',
     },
     hero: {
-      kicker: 'Ethiopian Secondary & Entrance Exam Gateway',
+      kicker: 'Full Ethiopian and International Resources',
       titleTop: 'ብርሀን Resources',
       titleMain: 'BIRHAN RESOURCES',
       tagline: 'Deep Learning Changes the World',
-      welcome: 'Your Gateway to Ethiopian Educational Resources.',
+      welcome: 'One organized home for students, teachers, and lifelong learners.',
       description:
-        'A clean, trusted directory connecting Grade 9–12 students, Grade 12 university entrance candidates, and teachers with official textbooks, past national exams, model questions, and verified Ethiopian Telegram channels.',
-      searchPlaceholder: 'Search grades, subjects, past exams, or Telegram channels...',
-      searchButton: 'Search',
+        'Explore Ethiopian KG1–Grade 12 textbooks, national exam preparation, Telegram study communities, free global learning platforms, offline tools, and AI study assistants — verified and organized in one place.',
+      searchPlaceholder: 'Search textbooks, grades, subjects, Telegram, or AI tools...',
+      searchButton: 'Search Hub',
       primaryCta: 'Join Our Telegram Channel',
-      secondaryCta: 'Browse Categories',
-      photoCaption: 'Organized for Ethiopian Grade 9–12 learners and teachers.',
-      photoCredit: 'Curated external links only — zero sign-up required.',
+      secondaryCta: 'Explore All Hubs',
+      photoCaption: 'Built for Ethiopian and international learners, from KG to University.',
+      photoCredit: 'Direct original links only — zero sign-up required.',
       stats: {
-        categoriesValue: '14',
-        categoriesLabel: 'Educational Categories',
-        sourcesValue: '12',
-        sourcesLabel: 'Verified External Links',
-        gradesValue: '9–12',
-        gradesLabel: 'Secondary & Entrance Focus',
+        categoriesValue: '54+',
+        categoriesLabel: 'Curated Resource Links',
+        sourcesValue: 'KG–12+',
+        sourcesLabel: 'Primary, Secondary & University',
+        gradesValue: '3',
+        gradesLabel: 'Ethiopian, Global & AI Hubs',
         languagesValue: 'EN / አማ',
         languagesLabel: 'Bilingual Navigation',
       },
@@ -324,7 +326,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       kicker: 'About Birhan Resources',
       heading: 'Making trusted Ethiopian learning resources easy to find',
       intro:
-        'ብርሀን (Birhan) means light. Birhan Resources was created to reduce the time students and teachers spend searching across scattered links by bringing dependable Ethiopian secondary and entrance exam resources into one clear, fast, mobile-friendly gateway.',
+        'ብርሀን (Birhan) means light. Birhan Resources was created to reduce the time students and teachers spend searching across scattered links by bringing dependable Ethiopian and international educational resources into one clear, fast, mobile-friendly directory.',
       missionTitle: 'Our Purpose',
       missionBody:
         'Students across Ethiopia often rely on dozens of separate Telegram channels and portals to find current textbooks, past national examination booklets, and reliable subject notes. Birhan Resources organizes those verified destinations by grade, subject, and exam type—free of clutter, pop-ups, or misleading download buttons.',
@@ -360,7 +362,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
       disclaimerTitle: 'Independent Educational Directory',
       disclaimerBody:
-        'Birhan Resources is an independent student-focused gateway and is not officially affiliated with the Ethiopian Ministry of Education or any third-party Telegram channel listed. All external materials remain the responsibility and property of their respective publishers and maintainers.',
+        'Birhan Resources is an independent student-focused educational directory and is not officially affiliated with the Ethiopian Ministry of Education or any third-party Telegram channel listed. All external materials remain the responsibility and property of their respective publishers and maintainers.',
       ctaButton: 'Browse Resource Directory',
     },
     contact: {
@@ -439,7 +441,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       brand: 'BIRHAN RESOURCES',
       tagline: 'Deep Learning Changes the World',
       summary:
-        'Your trusted gateway connecting Ethiopian Grade 9–12 students, entrance candidates, and teachers with verified educational websites and Telegram channels.',
+        'Connecting Ethiopian KG–12 learners, university students, and teachers with full Ethiopian and international educational websites, textbooks, Telegram channels, and AI study tools.',
       usefulLinks: 'Useful Links',
       educationalResources: 'Educational Resources',
       contactUs: 'Contact Us',
@@ -453,6 +455,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   am: {
     nav: {
       home: 'መነሻ',
+      explore: 'ያስሱ',
       textbooks: 'መጽሐፍት',
       resources: 'ምድቦች',
       directory: 'ማውጫ',
@@ -463,26 +466,26 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       closeMenu: 'ማውጫውን ዝጋ',
     },
     hero: {
-      kicker: 'የኢትዮጵያ ሁለተኛ ደረጃ እና መግቢያ ፈተና መግቢያ በር',
+      kicker: 'ሙሉ የኢትዮጵያ እና ዓለም አቀፍ የትምህርት ግብዓቶች',
       titleTop: 'BIRHAN RESOURCES',
       titleMain: 'ብርሀን Resources',
       tagline: 'ጥልቅ ትምህርት ዓለምን ይለውጣል',
-      welcome: 'ወደ ኢትዮጵያ የትምህርት ግብዓቶች መግቢያ በርዎ።',
+      welcome: 'ለተማሪዎች፣ ለመምህራን እና ለሁሉም ተማሪዎች የተደራጀ መድረክ።',
       description:
-        'ከ9ኛ እስከ 12ኛ ክፍል ተማሪዎችን፣ የዩኒቨርሲቲ መግቢያ ፈተና ተፈታኞችን እና መምህራንን ከታመኑ የመማሪያ መጽሐፍት፣ ያለፉ ብሔራዊ ፈተናዎች፣ ሞዴል ጥያቄዎች እና የቴሌግራም ቻናሎች ጋር የሚያገናኝ ዘመናዊ ማውጫ።',
-      searchPlaceholder: 'ክፍል፣ ትምህርት፣ ያለፉ ፈተናዎች ወይም ቻናል ይፈልጉ...',
+        'የኢትዮጵያ ከKG1–12ኛ ክፍል መማሪያ መጽሐፍትን፣ የቴሌግራም የጥናት ቻናሎችን፣ ዓለም አቀፍ ነጻ የመማሪያ መድረኮችን እና የኤአይ የጥናት መሣሪያዎችን በአንድ ቦታ ያግኙ።',
+      searchPlaceholder: 'መጽሐፍት፣ ክፍል፣ ትምህርት፣ ቴሌግራም ወይም AI ይፈልጉ...',
       searchButton: 'ፈልግ',
       primaryCta: 'የቴሌግራም ቻናላችንን ይቀላቀሉ',
-      secondaryCta: 'ምድቦችን ይመልከቱ',
-      photoCaption: 'ለኢትዮጵያ ከ9–12ኛ ክፍል ተማሪዎች እና መምህራን የተደራጀ።',
-      photoCredit: 'የተመረጡ የውጭ ሊንኮች ብቻ — ምዝገባ አያስፈልግም።',
+      secondaryCta: 'ሁሉንም ያስሱ',
+      photoCaption: 'ከKG እስከ ዩኒቨርሲቲ ለኢትዮጵያ እና ዓለም አቀፍ ተማሪዎች የተዘጋጀ።',
+      photoCredit: 'ቀጥተኛ የዋና ምንጮች ሊንኮች ብቻ — ምዝገባ አያስፈልግም።',
       stats: {
-        categoriesValue: '14',
-        categoriesLabel: 'የትምህርት ምድቦች',
-        sourcesValue: '12',
-        sourcesLabel: 'የተረጋገጡ ሊንኮች',
-        gradesValue: '9–12',
-        gradesLabel: 'ሁለተኛ ደረጃ እና መግቢያ',
+        categoriesValue: '54+',
+        categoriesLabel: 'የተመረጡ ሊንኮች',
+        sourcesValue: 'KG–12+',
+        sourcesLabel: 'ቅድመ፣ ሁለተኛ እና ዩኒቨርሲቲ',
+        gradesValue: '3',
+        gradesLabel: 'የኢትዮጵያ፣ ዓለም አቀፍ እና AI',
         languagesValue: 'አማ / EN',
         languagesLabel: 'ሁለት ቋንቋ ድጋፍ',
       },
