@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://birhanresources.netlify.app/sitemap.xml
