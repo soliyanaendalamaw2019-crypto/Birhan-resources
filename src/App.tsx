@@ -17,9 +17,11 @@ import { HomeExploreResourcesSection } from './components/HomeExploreResourcesSe
 import { HomeTextbooksSpotlight } from './components/HomeTextbooksSpotlight';
 import { PrivacyPage } from './components/PrivacyPage';
 import { ResourceDirectory } from './components/ResourceDirectory';
+import { SchoolsDirectoryPage } from './components/SchoolsDirectoryPage';
 import { TelegramSection } from './components/TelegramSection';
 import { TextbookLibrarySection } from './components/TextbookLibrarySection';
 import { INITIAL_EDU_DIRECTORY } from './data/educationalDirectory';
+import { INITIAL_SCHOOLS } from './data/schools';
 import { INITIAL_TEXTBOOKS } from './data/textbooks';
 import { TRANSLATIONS } from './data/translations';
 import {
@@ -28,6 +30,7 @@ import {
   GradeFilter,
   Language,
   PageRoute,
+  SchoolEntry,
   SubjectFilter,
   TextbookEntry,
   TextbookGradeBand,
@@ -43,6 +46,7 @@ import {
 const VALID_ROUTES: PageRoute[] = [
   'home',
   'hub',
+  'schools',
   'textbooks',
   'resources',
   'directory',
@@ -54,13 +58,46 @@ const VALID_ROUTES: PageRoute[] = [
 
 const EDU_CUSTOM_KEY = 'birhan_edu_custom_v1';
 const EDU_DELETED_KEY = 'birhan_edu_deleted_v1';
+const SCHOOLS_CUSTOM_KEY = 'birhan_schools_custom_v1';
+const SCHOOLS_DELETED_KEY = 'birhan_schools_deleted_v1';
+
+function parseHashRoute(): { page: PageRoute; schoolSlug: string | null } {
+  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  const lower = raw.toLowerCase();
+  if (lower.startsWith('schools/')) {
+    const slug = raw.slice('schools/'.length).trim();
+    return { page: 'schools', schoolSlug: slug || null };
+  }
+  if (VALID_ROUTES.includes(lower as PageRoute)) {
+    return { page: lower as PageRoute, schoolSlug: null };
+  }
+  return { page: 'home', schoolSlug: null };
+}
 
 function readRouteFromHash(): PageRoute {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (VALID_ROUTES.includes(raw as PageRoute)) {
-    return raw as PageRoute;
+  return parseHashRoute().page;
+}
+
+function readSchoolsCustom(): SchoolEntry[] {
+  try {
+    const raw = window.localStorage.getItem(SCHOOLS_CUSTOM_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SchoolEntry[]) : [];
+  } catch {
+    return [];
   }
-  return 'home';
+}
+
+function readSchoolsDeleted(): string[] {
+  try {
+    const raw = window.localStorage.getItem(SCHOOLS_DELETED_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as string[]) : [];
+  } catch {
+    return [];
+  }
 }
 
 function readInitialLanguage(): Language {
@@ -110,6 +147,21 @@ export default function App() {
   const [hubInitialSection, setHubInitialSection] = useState<'all' | EduSectionKey>('all');
   const [hubInitialSearch, setHubInitialSearch] = useState('');
 
+  // Addis Ababa Schools Directory state (local-only, no Firebase)
+  const [selectedSchoolSlug, setSelectedSchoolSlug] = useState<string | null>(
+    () => parseHashRoute().schoolSlug,
+  );
+  const [customSchools, setCustomSchools] = useState<SchoolEntry[]>(readSchoolsCustom);
+  const [deletedSchoolIds, setDeletedSchoolIds] = useState<string[]>(readSchoolsDeleted);
+
+  const schools = useMemo(() => {
+    const customIds = new Set(customSchools.map((s) => s.id));
+    const activeSeeded = INITIAL_SCHOOLS.filter(
+      (s) => !deletedSchoolIds.includes(s.id) && !customIds.has(s.id),
+    );
+    return [...customSchools, ...activeSeeded];
+  }, [customSchools, deletedSchoolIds]);
+
   const eduDirectoryItems = useMemo(() => {
     const customIds = new Set(customEduItems.map((item) => item.id));
     const activeSeeded = INITIAL_EDU_DIRECTORY.filter(
@@ -144,7 +196,9 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setCurrentPage(readRouteFromHash());
+      const parsed = parseHashRoute();
+      setCurrentPage(parsed.page);
+      setSelectedSchoolSlug(parsed.schoolSlug);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -152,7 +206,18 @@ export default function App() {
 
   const navigateTo = (page: PageRoute) => {
     setCurrentPage(page);
+    setSelectedSchoolSlug(null);
     const targetHash = page === 'home' ? '#home' : `#${page}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectSchool = (slug: string | null) => {
+    setCurrentPage('schools');
+    setSelectedSchoolSlug(slug);
+    const targetHash = slug ? `#schools/${slug}` : '#schools';
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
@@ -226,6 +291,55 @@ export default function App() {
     try {
       window.localStorage.removeItem(EDU_CUSTOM_KEY);
       window.localStorage.removeItem(EDU_DELETED_KEY);
+    } catch {
+      // Ignore storage error
+    }
+  };
+
+  const handleSaveSchool = (entry: SchoolEntry, isEdit: boolean) => {
+    setCustomSchools((prev) => {
+      const next = isEdit
+        ? [entry, ...prev.filter((s) => s.id !== entry.id)]
+        : [entry, ...prev];
+      try {
+        window.localStorage.setItem(SCHOOLS_CUSTOM_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
+
+  const handleDeleteSchool = (id: string) => {
+    const inSeed = INITIAL_SCHOOLS.some((s) => s.id === id);
+    if (inSeed) {
+      setDeletedSchoolIds((prev) => {
+        const next = prev.includes(id) ? prev : [...prev, id];
+        try {
+          window.localStorage.setItem(SCHOOLS_DELETED_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage error
+        }
+        return next;
+      });
+    }
+    setCustomSchools((prev) => {
+      const next = prev.filter((s) => s.id !== id);
+      try {
+        window.localStorage.setItem(SCHOOLS_CUSTOM_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
+
+  const handleRestoreDefaultSchools = () => {
+    setCustomSchools([]);
+    setDeletedSchoolIds([]);
+    try {
+      window.localStorage.removeItem(SCHOOLS_CUSTOM_KEY);
+      window.localStorage.removeItem(SCHOOLS_DELETED_KEY);
     } catch {
       // Ignore storage error
     }
@@ -360,6 +474,19 @@ export default function App() {
           </>
         )}
 
+        {currentPage === 'schools' && (
+          <>
+            <SchoolsDirectoryPage
+              language={language}
+              schools={schools}
+              selectedSlug={selectedSchoolSlug}
+              onSelectSchool={handleSelectSchool}
+              onSubmitSchool={(entry) => handleSaveSchool(entry, false)}
+            />
+            <TelegramSection t={t} />
+          </>
+        )}
+
         {currentPage === 'textbooks' && (
           <>
             <TextbookLibrarySection
@@ -420,6 +547,10 @@ export default function App() {
             onSaveItem={handleSaveEduItem}
             onDeleteItem={handleDeleteEduItem}
             onRestoreDefaults={handleRestoreDefaultEdu}
+            schools={schools}
+            onSaveSchool={handleSaveSchool}
+            onDeleteSchool={handleDeleteSchool}
+            onRestoreSchools={handleRestoreDefaultSchools}
           />
         )}
       </main>

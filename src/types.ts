@@ -3,6 +3,7 @@ export type Language = 'en' | 'am';
 export type PageRoute =
   | 'home'
   | 'hub'
+  | 'schools'
   | 'textbooks'
   | 'resources'
   | 'directory'
@@ -209,3 +210,55 @@ export interface EduResourceItem {
   featured?: boolean;
   isCustom?: boolean;
 }
+
+/* ---- Addis Ababa Schools Directory Types ---- */
+
+export type SchoolType = 'Government' | 'Private' | 'International';
+
+export type SchoolLevel = 'Kindergarten' | 'Primary' | 'Secondary' | 'Preparatory';
+
+export type AddisSubCity =
+  | 'Bole'
+  | 'Yeka'
+  | 'Kirkos'
+  | 'Arada'
+  | 'Lideta'
+  | 'Gulele'
+  | 'Kolfe Keranio'
+  | 'Nifas Silk-Lafto'
+  | 'Akaky Kaliti'
+  | 'Addis Ketema';
+
+export type SchoolVerificationStatus = 'verified' | 'unverified';
+
+export type SchoolApprovalStatus = 'approved' | 'pending' | 'rejected';
+
+export type SchoolCategoryFilter =
+  | 'all'
+  | SchoolType
+  | SchoolLevel;
+
+export type SchoolSortOption = 'name-asc' | 'name-desc' | 'verified' | 'sub-city';
+
+export interface SchoolEntry {
+  id: string;
+  slug: string;
+  name: string;
+  logoUrl?: string;
+  schoolType: SchoolType;
+  levels: SchoolLevel[];
+  subCity: AddisSubCity;
+  woreda?: string;
+  address: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  socialUrl?: string;
+  mapsUrl?: string;
+  description: string;
+  verificationStatus: SchoolVerificationStatus;
+  approvalStatus: SchoolApprovalStatus;
+  dateAdded: string;
+  isCustom?: boolean;
+}
+

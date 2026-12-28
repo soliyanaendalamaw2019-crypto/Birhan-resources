@@ -4,6 +4,7 @@ export interface Translations {
   nav: {
     home: string;
     explore: string;
+    schools: string;
     textbooks: string;
     resources: string;
     directory: string;
@@ -196,6 +197,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     nav: {
       home: 'Home',
       explore: 'Explore',
+      schools: 'Find Schools',
       textbooks: 'Textbooks',
       resources: 'Categories',
       directory: 'Directory',
@@ -456,6 +458,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     nav: {
       home: 'መነሻ',
       explore: 'ያስሱ',
+      schools: 'ትምህርት ቤቶች',
       textbooks: 'መጽሐፍት',
       resources: 'ምድቦች',
       directory: 'ማውጫ',

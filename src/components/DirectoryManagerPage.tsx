@@ -23,14 +23,20 @@ import {
   EduResourceTypeFilter,
   EduSectionKey,
   EduVerificationStatus,
+  SchoolEntry,
 } from '../types';
 import { isSafeHttpUrl } from '../utils/textbookStorage';
+import { SchoolManagerTab } from './SchoolManagerTab';
 
 interface DirectoryManagerPageProps {
   items: EduResourceItem[];
   onSaveItem: (item: EduResourceItem, isEdit: boolean) => void;
   onDeleteItem: (id: string) => void;
   onRestoreDefaults: () => void;
+  schools: SchoolEntry[];
+  onSaveSchool: (entry: SchoolEntry, isEdit: boolean) => void;
+  onDeleteSchool: (id: string) => void;
+  onRestoreSchools: () => void;
 }
 
 export function DirectoryManagerPage({
@@ -38,7 +44,12 @@ export function DirectoryManagerPage({
   onSaveItem,
   onDeleteItem,
   onRestoreDefaults,
+  schools,
+  onSaveSchool,
+  onDeleteSchool,
+  onRestoreSchools,
 }: DirectoryManagerPageProps) {
+  const [activeTab, setActiveTab] = useState<'links' | 'schools'>('links');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
@@ -246,7 +257,44 @@ export function DirectoryManagerPage({
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="inline-flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg">
+          <button
+            type="button"
+            onClick={() => setActiveTab('links')}
+            className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              activeTab === 'links'
+                ? 'bg-navy-900 text-white shadow-sm'
+                : 'text-slate-700 hover:text-navy-900 hover:bg-white/80'
+            }`}
+          >
+            Educational Links ({items.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('schools')}
+            className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              activeTab === 'schools'
+                ? 'bg-navy-900 text-white shadow-sm'
+                : 'text-slate-700 hover:text-navy-900 hover:bg-white/80'
+            }`}
+          >
+            Addis Ababa Schools ({schools.length})
+          </button>
+        </div>
+      </div>
+
+      {activeTab === 'schools' ? (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <SchoolManagerTab
+            schools={schools}
+            onSaveSchool={onSaveSchool}
+            onDeleteSchool={onDeleteSchool}
+            onRestoreSchools={onRestoreSchools}
+          />
+        </div>
+      ) : (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={handleSubmit}
           className="lg:col-span-5 p-6 rounded-xl bg-white border border-slate-200 space-y-4"
@@ -633,6 +681,7 @@ export function DirectoryManagerPage({
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

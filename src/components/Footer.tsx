@@ -95,6 +95,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('schools')}
+                  className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
+                >
+                  {t.nav.schools}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('resources')}
                   className="text-slate-300 hover:text-gold-300 transition-colors cursor-pointer"
                 >

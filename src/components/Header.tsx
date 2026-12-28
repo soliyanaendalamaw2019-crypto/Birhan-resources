@@ -17,6 +17,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
   const navItems: { route: PageRoute; label: string }[] = [
     { route: 'home', label: t.nav.home },
     { route: 'hub', label: t.nav.explore },
+    { route: 'schools', label: t.nav.schools },
     { route: 'textbooks', label: t.nav.textbooks },
     { route: 'resources', label: t.nav.resources },
     { route: 'directory', label: t.nav.directory },
@@ -43,7 +44,7 @@ export function Header({ currentPage, onNavigate, t }: HeaderProps) {
         </button>
 
         {/* Zone 2: Concise single-line navigation links */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-5" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive = currentPage === item.route;
             return (
