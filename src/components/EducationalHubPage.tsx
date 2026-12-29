@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Bookmark,
   BrainCircuit,
   CheckCircle2,
   ExternalLink,
@@ -50,6 +51,28 @@ export function EducationalHubPage({
   const [originFilter, setOriginFilter] = useState<'all' | 'Ethiopia' | 'International'>('all');
   const [pricingFilter, setPricingFilter] = useState<'all' | EduPricingStatus>('all');
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('birhan_saved_edu_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? (parsed as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleSaved = (id: string) => {
+    setSavedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem('birhan_saved_edu_v1', JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     setActiveSection(initialSection);
@@ -80,6 +103,7 @@ export function EducationalHubPage({
       if (typeFilter !== 'all' && !item.resourceTypes.includes(typeFilter)) return false;
       if (originFilter !== 'all' && item.origin !== originFilter) return false;
       if (pricingFilter !== 'all' && item.pricing !== pricingFilter) return false;
+      if (savedOnly && !savedIds.includes(item.id)) return false;
       if (subjectFilter !== 'all' && !item.subjects.includes(subjectFilter)) return false;
 
       if (!q) return true;
@@ -109,6 +133,8 @@ export function EducationalHubPage({
     originFilter,
     pricingFilter,
     subjectFilter,
+    savedOnly,
+    savedIds,
   ]);
 
   const hasActiveFilters =
@@ -117,7 +143,8 @@ export function EducationalHubPage({
     typeFilter !== 'all' ||
     originFilter !== 'all' ||
     pricingFilter !== 'all' ||
-    subjectFilter !== 'all';
+    subjectFilter !== 'all' ||
+    savedOnly;
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -126,6 +153,7 @@ export function EducationalHubPage({
     setOriginFilter('all');
     setPricingFilter('all');
     setSubjectFilter('all');
+    setSavedOnly(false);
   };
 
   const renderSectionGroup = (sectionKey: EduSectionKey) => {
@@ -346,21 +374,44 @@ export function EducationalHubPage({
                         </div>
 
                         <div className="mt-5 pt-4 border-t border-slate-100">
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
-                              isTelegram
-                                ? 'bg-navy-900 hover:bg-navy-800 text-white'
-                                : isAiCard
+                          <div className="flex items-center gap-2">
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+                                isTelegram
                                   ? 'bg-navy-900 hover:bg-navy-800 text-white'
-                                  : 'bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold'
-                            }`}
-                          >
-                            <span>{ctaLabel}</span>
-                            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          </a>
+                                  : isAiCard
+                                    ? 'bg-navy-900 hover:bg-navy-800 text-white'
+                                    : 'bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold'
+                              }`}
+                            >
+                              <span>{ctaLabel}</span>
+                              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => toggleSaved(item.id)}
+                              aria-pressed={savedIds.includes(item.id)}
+                              aria-label={
+                                savedIds.includes(item.id)
+                                  ? `Remove ${item.name} from saved`
+                                  : `Save ${item.name}`
+                              }
+                              title={savedIds.includes(item.id) ? 'Saved' : 'Save link'}
+                              className={`w-10 h-10 rounded-lg border inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
+                                savedIds.includes(item.id)
+                                  ? 'bg-amber-50 border-gold-500 text-gold-700'
+                                  : 'bg-white border-slate-200 text-slate-500 hover:text-navy-900 hover:border-slate-300'
+                              }`}
+                            >
+                              <Bookmark
+                                className={`w-4 h-4 ${savedIds.includes(item.id) ? 'fill-gold-400' : ''}`}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
                           <p className="mt-2 text-[11px] text-slate-400 truncate text-center">
                             {item.url}
                           </p>
@@ -424,6 +475,18 @@ export function EducationalHubPage({
               {idx + 1}. {sec.shortTitle}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setSavedOnly((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              savedOnly
+                ? 'bg-gold-400 text-navy-950 shadow-sm'
+                : 'text-slate-700 hover:text-navy-900 hover:bg-white/80'
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${savedOnly ? 'fill-navy-950' : ''}`} aria-hidden="true" />
+            <span>Saved ({savedIds.length})</span>
+          </button>
         </div>
 
         {/* Comprehensive Search & Multi-Filter Bar */}

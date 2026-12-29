@@ -218,7 +218,7 @@ export function Footer({
                   className="inline-flex items-center gap-1.5 font-semibold text-gold-400 hover:text-gold-300 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>@birhantutors</span>
+                  <span>@birhantutors2024</span>
                 </a>
               </li>
               <li>

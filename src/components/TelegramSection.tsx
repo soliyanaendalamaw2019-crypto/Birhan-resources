@@ -62,7 +62,7 @@ export function TelegramSection({ t }: TelegramSectionProps) {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-navy-800 to-navy-950">
                   <Send className="w-12 h-12 text-gold-400 mb-3" aria-hidden="true" />
-                  <p className="text-xl font-display font-bold text-white">@birhantutors</p>
+                  <p className="text-xl font-display font-bold text-white">@birhantutors2024</p>
                 </div>
               )}
             </div>

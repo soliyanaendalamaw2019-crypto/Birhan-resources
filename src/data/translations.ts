@@ -251,7 +251,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Open-access Ethiopian student textbooks, teachers’ guides, syllabi, and digital modules hosted directly by the Ministry of Education.',
       moeAction: 'Visit Official Portal',
       birhanTitle: 'Birhan Tutors Channel',
-      birhanMeta: 'Telegram Community · @birhantutors',
+      birhanMeta: 'Telegram Community · @birhantutors2024',
       birhanDesc:
         'Follow our main Telegram channel for curated study announcements, exam updates, short notes, and weekly model questions.',
       birhanAction: 'Open on Telegram',
@@ -316,7 +316,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: 'Stay ahead with Birhan Tutors on Telegram',
       body: 'Join Birhan Tutors on Telegram and never miss important educational resources, examination updates, notes, and model questions.',
       button: 'JOIN BIRHAN TUTORS',
-      handleNote: 'Opens https://t.me/+bNNKquN1nSVjZWM0 in a new tab',
+      handleNote: 'Opens https://t.me/birhantutors2024 in a new tab',
       imageAlt: 'Ethiopian teacher helping Grade 12 students review science study notes on a tablet and notebooks',
       highlights: [
         'Regular Grade 9–12 revision notes',
@@ -376,7 +376,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       telegramCardTitle: 'Birhan Tutors on Telegram',
       telegramCardDesc:
         'The fastest way to follow announcements, request study topics, or send link updates directly to the team.',
-      telegramCardBtn: 'Open @birhantutors',
+      telegramCardBtn: 'Open @birhantutors2024',
       suggestTitle: 'What You Can Report',
       suggestDesc:
         'Share broken or outdated links, recommend verified Grade 9–12 study channels, suggest Amharic translation improvements, or send general feedback.',
@@ -404,10 +404,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
       successTitle: 'Your message is ready to send',
       successBody:
-        'Nothing has been transmitted to a server. Copy the formatted text below and send it via our Telegram channel @birhantutors.',
+        'Nothing has been transmitted to a server. Copy the formatted text below and send it via our Telegram channel @birhantutors2024.',
       copyBtn: 'Copy Message',
       copiedBtn: 'Copied to Clipboard',
-      sendTelegramBtn: 'Open @birhantutors',
+      sendTelegramBtn: 'Open @birhantutors2024',
       resetBtn: 'Write Another Message',
     },
     privacy: {
@@ -512,7 +512,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'በትምህርት ሚኒስቴር በቀጥታ የሚቀርቡ የነጻ መማሪያ መጽሐፍት፣ የመምህራን መመሪያዎች፣ ሲላበስ እና ዲጂታል ሞጁሎች።',
       moeAction: 'ይፋዊ ድረ-ገጹን ይክፈቱ',
       birhanTitle: 'ብርሀን ቱተርስ ቻናል',
-      birhanMeta: 'የቴሌግራም ማህበረሰብ · @birhantutors',
+      birhanMeta: 'የቴሌግራም ማህበረሰብ · @birhantutors2024',
       birhanDesc:
         'የተመረጡ የትምህርት መረጃዎችን፣ የፈተና ማሳወቂያዎችን፣ ማስታወሻዎችን እና ሳምንታዊ ሞዴል ጥያቄዎችን ያግኙ።',
       birhanAction: 'በቴሌግራም ይክፈቱ',
@@ -577,7 +577,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       heading: 'በቴሌግራም ብርሀን ቱተርስን ይቀላቀሉ',
       body: 'ብርሀን ቱተርስን በቴሌግራም በመቀላቀል አስፈላጊ የትምህርት ግብዓቶች፣ የፈተና ወቅታዊ መረጃዎች፣ ማስታወሻዎች እና ሞዴል ጥያቄዎች እንዳያመልጥዎ።',
       button: 'ብርሀን ቱተርስን ይቀላቀሉ',
-      handleNote: 'https://t.me/+bNNKquN1nSVjZWM0 በአዲስ ትር ይከፈታል',
+      handleNote: 'https://t.me/birhantutors2024 በአዲስ ትር ይከፈታል',
       imageAlt: 'የኢትዮጵያ መምህር ለ12ኛ ክፍል ተማሪዎች የሳይንስ ማስታወሻ በታብሌት እና ደብተር ሲያስረዱ',
       highlights: [
         'መደበኛ የ9–12ኛ ክፍል ማስታወሻዎች',
@@ -637,7 +637,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       telegramCardTitle: 'ብርሀን ቱተርስ በቴሌግራም',
       telegramCardDesc:
         'ማሳወቂያዎችን ለመከታተል፣ የትምህርት ርዕሶችን ለመጠየቅ ወይም ሊንኮችን በቀጥታ ለመላክ ፈጣኑ መንገድ።',
-      telegramCardBtn: '@birhantutors ክፈት',
+      telegramCardBtn: '@birhantutors2024 ክፈት',
       suggestTitle: 'ምን ማሳወቅ ይችላሉ?',
       suggestDesc:
         'የማይሰሩ ሊንኮችን፣ አዳዲስ የ9–12ኛ ክፍል ቻናሎችን፣ የትርጉም ማሻሻያዎችን ወይም አጠቃላይ አስተያየቶችን ያጋሩ።',
@@ -665,10 +665,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       },
       successTitle: 'መልዕክትዎ ለመላክ ዝግጁ ነው',
       successBody:
-        'ምንም መረጃ ወደ ሰርቨር አልተላከም። ከታች ያለውን መልዕክት ኮፒ አድርገው በ @birhantutors ቴሌግራም ቻናል ይላኩት።',
+        'ምንም መረጃ ወደ ሰርቨር አልተላከም። ከታች ያለውን መልዕክት ኮፒ አድርገው በ @birhantutors2024 ቴሌግራም ቻናል ይላኩት።',
       copyBtn: 'መልዕክቱን ኮፒ አድርግ',
       copiedBtn: 'ኮፒ ተደርጓል',
-      sendTelegramBtn: '@birhantutors ክፈት',
+      sendTelegramBtn: '@birhantutors2024 ክፈት',
       resetBtn: 'ሌላ መልዕክት ጻፍ',
     },
     privacy: {

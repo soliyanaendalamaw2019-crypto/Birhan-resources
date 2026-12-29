@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  Bookmark,
   Building2,
   Check,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   Globe2,
   GraduationCap,
   Info,
+  Link2,
   Mail,
   MapPin,
   Phone,
@@ -46,6 +48,7 @@ interface SchoolsDirectoryPageProps {
   language: Language;
   schools: SchoolEntry[];
   selectedSlug: string | null;
+  initialCategory?: SchoolCategoryFilter;
   onSelectSchool: (slug: string | null) => void;
   onSubmitSchool: (school: SchoolEntry) => void;
 }
@@ -103,18 +106,56 @@ export function SchoolsDirectoryPage({
   language,
   schools,
   selectedSlug,
+  initialCategory = 'all',
   onSelectSchool,
   onSubmitSchool,
 }: SchoolsDirectoryPageProps) {
   const isAm = language === 'am';
 
-  const [categoryTab, setCategoryTab] = useState<SchoolCategoryFilter>('all');
+  const [categoryTab, setCategoryTab] = useState<SchoolCategoryFilter>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const [subCityFilter, setSubCityFilter] = useState<'all' | AddisSubCity>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | SchoolType>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | SchoolLevel>('all');
   const [sortBy, setSortBy] = useState<SchoolSortOption>('verified');
   const [currentPage, setCurrentPage] = useState(1);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [savedSchoolIds, setSavedSchoolIds] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('birhan_saved_schools_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? (parsed as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    setCategoryTab(initialCategory);
+  }, [initialCategory]);
+
+  const toggleSavedSchool = (id: string) => {
+    setSavedSchoolIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem('birhan_saved_schools_v1', JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
+
+  const handleCopyProfileLink = (slug: string) => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}#schools/${slug}`;
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopiedLink(true);
+        window.setTimeout(() => setCopiedLink(false), 2200);
+      });
+    }
+  };
 
   // Public suggestion form (saved as pending until approved in Manager)
   const [showSubmitForm, setShowSubmitForm] = useState(false);
@@ -212,6 +253,7 @@ export function SchoolsDirectoryPage({
           if (!s.levels.includes(categoryTab)) return false;
         }
       }
+      if (savedOnly && !savedSchoolIds.includes(s.id)) return false;
       if (subCityFilter !== 'all' && s.subCity !== subCityFilter) return false;
       if (typeFilter !== 'all' && s.schoolType !== typeFilter) return false;
       if (levelFilter !== 'all' && !s.levels.includes(levelFilter)) return false;
@@ -248,7 +290,17 @@ export function SchoolsDirectoryPage({
     });
 
     return sorted;
-  }, [publicSchools, categoryTab, searchQuery, subCityFilter, typeFilter, levelFilter, sortBy]);
+  }, [
+    publicSchools,
+    categoryTab,
+    searchQuery,
+    subCityFilter,
+    typeFilter,
+    levelFilter,
+    sortBy,
+    savedOnly,
+    savedSchoolIds,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSchools.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -259,14 +311,15 @@ export function SchoolsDirectoryPage({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [categoryTab, searchQuery, subCityFilter, typeFilter, levelFilter, sortBy]);
+  }, [categoryTab, searchQuery, subCityFilter, typeFilter, levelFilter, sortBy, savedOnly]);
 
   const hasActiveFilters =
     categoryTab !== 'all' ||
     searchQuery.trim() !== '' ||
     subCityFilter !== 'all' ||
     typeFilter !== 'all' ||
-    levelFilter !== 'all';
+    levelFilter !== 'all' ||
+    savedOnly;
 
   const resetFilters = () => {
     setCategoryTab('all');
@@ -275,6 +328,7 @@ export function SchoolsDirectoryPage({
     setTypeFilter('all');
     setLevelFilter('all');
     setSortBy('verified');
+    setSavedOnly(false);
     setCurrentPage(1);
   };
 
@@ -551,6 +605,41 @@ export function SchoolsDirectoryPage({
                   <span>Directions on Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
+
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => toggleSavedSchool(selectedSchool.id)}
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      savedSchoolIds.includes(selectedSchool.id)
+                        ? 'bg-amber-50 border-gold-500 text-gold-700'
+                        : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Bookmark
+                      className={`w-3.5 h-3.5 shrink-0 ${savedSchoolIds.includes(selectedSchool.id) ? 'fill-gold-400' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>{savedSchoolIds.includes(selectedSchool.id) ? 'Saved' : 'Save School'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyProfileLink(selectedSchool.slug)}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    {copiedLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                        <span>Copied Link</span>
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Copy Link</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </aside>
           </div>
@@ -883,6 +972,18 @@ export function SchoolsDirectoryPage({
               {tab.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setSavedOnly((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              savedOnly
+                ? 'bg-gold-400 text-navy-950 shadow-sm'
+                : 'text-slate-700 hover:text-navy-900 hover:bg-white/80'
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${savedOnly ? 'fill-navy-950' : ''}`} aria-hidden="true" />
+            <span>Saved ({savedSchoolIds.length})</span>
+          </button>
         </div>
 
         {/* Search, Location, Level, Type & Sort Controls */}
@@ -1078,13 +1179,36 @@ export function SchoolsDirectoryPage({
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectSchool(school.slug)}
-                    className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    View Profile
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectSchool(school.slug)}
+                      className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      View Profile
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleSavedSchool(school.id)}
+                      aria-pressed={savedSchoolIds.includes(school.id)}
+                      aria-label={
+                        savedSchoolIds.includes(school.id)
+                          ? `Remove ${school.name} from saved`
+                          : `Save ${school.name}`
+                      }
+                      title={savedSchoolIds.includes(school.id) ? 'Saved' : 'Save school'}
+                      className={`w-9 h-9 rounded-lg border inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                        savedSchoolIds.includes(school.id)
+                          ? 'bg-amber-50 border-gold-500 text-gold-700'
+                          : 'bg-white border-slate-200 text-slate-500 hover:text-navy-900 hover:border-slate-300'
+                      }`}
+                    >
+                      <Bookmark
+                        className={`w-4 h-4 ${savedSchoolIds.includes(school.id) ? 'fill-gold-400' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
                   {school.website && isSafeHttpUrl(school.website) && (
                     <a
                       href={school.website}

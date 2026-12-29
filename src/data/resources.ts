@@ -1,8 +1,10 @@
 import { DirectoryResource, ResourceCategory } from '../types';
 
-export const BIRHAN_TELEGRAM_URL = 'https://t.me/+bNNKquN1nSVjZWM0';
+export const BIRHAN_TELEGRAM_URL = 'https://t.me/birhantutors2024';
 
 export const HERO_IMAGE_URL = '/src/assets/images/hero_ethiopian_students_1798275500372.jpg';
+export const HERO_BANNER_IMAGE_URL = '/src/assets/images/hero_addis_learning_banner_1798525643668.jpg';
+export const SCHOOLS_CAMPUS_IMAGE_URL = '/src/assets/images/home_schools_campus_banner_1798525644505.jpg';
 export const ENTRANCE_IMAGE_URL = '/src/assets/images/category_entrance_exam_1798275500866.jpg';
 export const STEM_IMAGE_URL = '/src/assets/images/category_stem_science_1798275501591.jpg';
 export const TELEGRAM_IMAGE_URL = '/src/assets/images/telegram_study_community_1798275502653.jpg';
@@ -172,7 +174,7 @@ export const DIRECTORY_RESOURCES: DirectoryResource[] = [
       am: 'ወቅታዊ የፈተና መረጃዎችን፣ የጥናት ማስታወሻዎችን እና ሳምንታዊ ሞዴል ጥያቄዎችን የሚያቀርብ ዋና ቻናላችን።',
     },
     url: BIRHAN_TELEGRAM_URL,
-    handle: '@birhantutors',
+    handle: '@birhantutors2024',
     sourceType: 'telegram',
     icon: 'send',
     grades: ['grade-9', 'grade-10', 'grade-11', 'grade-12', 'entrance'],

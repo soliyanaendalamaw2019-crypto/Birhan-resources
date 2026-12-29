@@ -5,6 +5,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { AboutPage } from './components/AboutPage';
+import { BackToTopButton } from './components/BackToTopButton';
 import { CategoryDirectorySection } from './components/CategoryDirectorySection';
 import { ContactPage } from './components/ContactPage';
 import { DirectoryManagerPage } from './components/DirectoryManagerPage';
@@ -14,6 +15,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HomeExploreResourcesSection } from './components/HomeExploreResourcesSection';
+import { HomeSchoolsSpotlight } from './components/HomeSchoolsSpotlight';
 import { HomeTextbooksSpotlight } from './components/HomeTextbooksSpotlight';
 import { PrivacyPage } from './components/PrivacyPage';
 import { ResourceDirectory } from './components/ResourceDirectory';
@@ -30,6 +32,7 @@ import {
   GradeFilter,
   Language,
   PageRoute,
+  SchoolCategoryFilter,
   SchoolEntry,
   SubjectFilter,
   TextbookEntry,
@@ -151,6 +154,7 @@ export default function App() {
   const [selectedSchoolSlug, setSelectedSchoolSlug] = useState<string | null>(
     () => parseHashRoute().schoolSlug,
   );
+  const [schoolInitialCategory, setSchoolInitialCategory] = useState<SchoolCategoryFilter>('all');
   const [customSchools, setCustomSchools] = useState<SchoolEntry[]>(readSchoolsCustom);
   const [deletedSchoolIds, setDeletedSchoolIds] = useState<string[]>(readSchoolsDeleted);
 
@@ -222,6 +226,11 @@ export default function App() {
       window.location.hash = targetHash;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenSchools = (category: SchoolCategoryFilter = 'all') => {
+    setSchoolInitialCategory(category);
+    handleSelectSchool(null);
   };
 
   const scrollToElementId = (id: string) => {
@@ -426,7 +435,9 @@ export default function App() {
               onSearchSubmit={handleHeroSearchSubmit}
               onBrowseHub={handleBrowseHub}
               onOpenTextbooks={() => handleExploreAllTextbooks('all')}
+              onOpenSchools={() => handleOpenSchools('all')}
               totalLinksCount={eduDirectoryItems.length}
+              totalSchoolsCount={schools.filter((s) => s.approvalStatus === 'approved').length}
               t={t}
             />
             <HomeExploreResourcesSection
@@ -438,6 +449,11 @@ export default function App() {
               language={language}
               textbooks={textbooks}
               onExploreAll={handleExploreAllTextbooks}
+            />
+            <HomeSchoolsSpotlight
+              language={language}
+              schools={schools}
+              onOpenSchools={handleOpenSchools}
             />
             <FeaturedSection t={t} onJumpToDirectoryFilter={handleJumpToDirectoryFilter} />
             <CategoryDirectorySection
@@ -480,6 +496,7 @@ export default function App() {
               language={language}
               schools={schools}
               selectedSlug={selectedSchoolSlug}
+              initialCategory={schoolInitialCategory}
               onSelectSchool={handleSelectSchool}
               onSubmitSchool={(entry) => handleSaveSchool(entry, false)}
             />
@@ -562,6 +579,7 @@ export default function App() {
         onJumpToDirectoryFilter={handleJumpToDirectoryFilter}
         t={t}
       />
+      <BackToTopButton />
     </div>
   );
 }
